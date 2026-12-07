@@ -3,7 +3,7 @@
  * Plugin Name:       Jan Curry Publications
  * Plugin URI:        https://jan-curry.ch/
  * Description:       Gestion des publications photo de jan-curry.ch : liste avec miniatures, mise en page fixe des articles (image principale, quatre directions, photo originale), navigation entre articles et éditeur simplifié pour les personnes connectées.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            David Jan
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'JCP_VERSION', '1.2.0' );
+define( 'JCP_VERSION', '1.3.0' );
 define( 'JCP_FILE', __FILE__ );
 define( 'JCP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'JCP_URL', plugin_dir_url( __FILE__ ) );
@@ -45,7 +45,7 @@ function jcp_defaults() {
 		'quality'         => 90,
 		'thumb_px'        => 120,
 		'show_dates'      => 1,
-		'layout'          => 'liste',
+		'layout'          => 'galerie',
 		'gh_token'        => '',
 		'gh_branch'       => 'main',
 		'auto_update'     => 1,
@@ -85,6 +85,21 @@ function jcp_activate() {
 	if ( false === get_option( 'jcp_settings' ) ) {
 		add_option( 'jcp_settings', jcp_defaults(), '', false );
 	}
+}
+
+/** Migrations ponctuelles lors des mises à jour. */
+add_action( 'init', 'jcp_maybe_migrate', 1 );
+function jcp_maybe_migrate() {
+	$done = (int) get_option( 'jcp_db_version', 0 );
+	if ( $done >= 130 ) {
+		return;
+	}
+	// 1.3.0 : la mise en page Galerie devient celle du site.
+	$opts = get_option( 'jcp_settings', array() );
+	$opts = is_array( $opts ) ? $opts : array();
+	$opts['layout'] = 'galerie';
+	update_option( 'jcp_settings', $opts, false );
+	update_option( 'jcp_db_version', 130, false );
 }
 
 /* -------------------------------------------------------------------------
