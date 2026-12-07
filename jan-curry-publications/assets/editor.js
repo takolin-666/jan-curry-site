@@ -237,16 +237,6 @@
 		}
 	}
 
-	var bulk = form.querySelector('.jcp-bulk-file');
-	if (bulk) {
-		bulk.addEventListener('change', function () {
-			if (bulk.files && bulk.files.length) {
-				distribute(bulk.files);
-			}
-			bulk.value = '';
-		});
-	}
-
 	var lastSubmitter = null;
 	Array.prototype.forEach.call(form.querySelectorAll('button[type="submit"]'), function (b) {
 		b.addEventListener('click', function () { lastSubmitter = b; });

@@ -39,11 +39,6 @@ get_header();
 					<?php endif; ?>
 				</div>
 			</div>
-			<?php
-			if ( jcp_opt( 'sidebar_archive' ) ) {
-				get_sidebar();
-			}
-			?>
 		</div>
 	</div>
 </div>

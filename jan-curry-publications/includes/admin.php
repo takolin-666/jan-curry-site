@@ -35,7 +35,7 @@ function jcp_sanitize_settings( $in ) {
 	$out['max_size'] = max( 800, min( 8000, absint( $in['max_size'] ?? $d['max_size'] ) ) );
 	$out['quality']  = max( 50, min( 100, absint( $in['quality'] ?? $d['quality'] ) ) );
 	$out['thumb_px'] = max( 48, min( 400, absint( $in['thumb_px'] ?? $d['thumb_px'] ) ) );
-	foreach ( array( 'sidebar_archive', 'sidebar_single', 'show_dates', 'auto_update' ) as $k ) {
+	foreach ( array( 'show_dates', 'auto_update' ) as $k ) {
 		$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 	}
 	$branch           = isset( $in['gh_branch'] ) ? preg_replace( '/[^A-Za-z0-9._\/-]/', '', $in['gh_branch'] ) : '';
@@ -139,13 +139,6 @@ function jcp_admin_settings() {
 				<th scope="row"><label for="jcp-thumb">Miniatures de la liste</label></th>
 				<td><input id="jcp-thumb" type="number" min="48" max="400" name="jcp_settings[thumb_px]" value="<?php echo esc_attr( $o['thumb_px'] ); ?>" style="width:80px"> px
 					<label style="margin-left:16px"><input type="checkbox" name="jcp_settings[show_dates]" value="1" <?php checked( $o['show_dates'] ); ?>> Afficher la date</label></td>
-			</tr>
-			<tr>
-				<th scope="row">Barre latérale</th>
-				<td>
-					<label><input type="checkbox" name="jcp_settings[sidebar_archive]" value="1" <?php checked( $o['sidebar_archive'] ); ?>> Sur la page des publications</label><br>
-					<label><input type="checkbox" name="jcp_settings[sidebar_single]" value="1" <?php checked( $o['sidebar_single'] ); ?>> Sur les articles</label>
-				</td>
 			</tr>
 		</table>
 

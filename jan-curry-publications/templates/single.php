@@ -60,11 +60,6 @@ get_header();
 					</article>
 				<?php endwhile; ?>
 			</div>
-			<?php
-			if ( jcp_opt( 'sidebar_single' ) ) {
-				get_sidebar();
-			}
-			?>
 		</div>
 	</div>
 </div>

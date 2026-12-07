@@ -102,13 +102,6 @@ get_header();
 							<input id="jcp-title" type="text" name="jcp_title" value="<?php echo esc_attr( $jcp_title ); ?>" required maxlength="200" autocomplete="off">
 						</div>
 
-						<div class="jcp-bulk">
-							<label class="jcp-bulk-btn">
-								<input type="file" accept="image/jpeg,image/png,image/webp" multiple class="jcp-bulk-file">
-								Déposer les six images d’un coup
-							</label>
-							<span class="jcp-bulk-help">Les noms de fichiers contenant bas, droite, gauche, haut ou orig sont rangés automatiquement. Les autres remplissent les cases vides dans l’ordre.</span>
-						</div>
 
 						<h2 class="jcp-section">Image principale</h2>
 						<?php $jcp_slot( 'main', $jcp_slots['main'], 'large' ); ?>

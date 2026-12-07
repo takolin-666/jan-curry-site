@@ -3,7 +3,7 @@
  * Plugin Name:       Jan Curry Publications
  * Plugin URI:        https://jan-curry.ch/
  * Description:       Gestion des publications photo de jan-curry.ch : liste avec miniatures, mise en page fixe des articles (image principale, quatre directions, photo originale), navigation entre articles et éditeur simplifié pour les personnes connectées.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            David Jan
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'JCP_VERSION', '1.0.0' );
+define( 'JCP_VERSION', '1.1.0' );
 define( 'JCP_FILE', __FILE__ );
 define( 'JCP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'JCP_URL', plugin_dir_url( __FILE__ ) );
@@ -43,8 +43,6 @@ function jcp_defaults() {
 		'label_haut'      => 'Haut',
 		'max_size'        => 2500,
 		'quality'         => 90,
-		'sidebar_archive' => 1,
-		'sidebar_single'  => 1,
 		'thumb_px'        => 120,
 		'show_dates'      => 1,
 		'gh_token'        => '',
@@ -536,21 +534,23 @@ add_filter( 'body_class', function ( $classes ) {
 	if ( ! $ctx ) {
 		return $classes;
 	}
-	$classes[] = 'jcp-' . $ctx;
-	$sidebar   = ( 'archive' === $ctx && jcp_opt( 'sidebar_archive' ) ) || ( 'single' === $ctx && jcp_opt( 'sidebar_single' ) );
-	if ( ! $sidebar ) {
-		$classes   = array_diff( $classes, array( 'et_right_sidebar', 'et_left_sidebar', 'et_pb_pagebuilder_layout' ) );
-		$classes[] = 'et_full_width_page';
-		$classes[] = 'et_no_sidebar';
-		$classes[] = 'jcp-nosidebar';
-	} else {
-		$classes = array_diff( $classes, array( 'et_pb_pagebuilder_layout', 'et_full_width_page', 'et_no_sidebar' ) );
-		if ( ! in_array( 'et_left_sidebar', $classes, true ) && ! in_array( 'et_right_sidebar', $classes, true ) ) {
-			$classes[] = 'et_right_sidebar';
-		}
-	}
-	return array_values( $classes );
+	// Préfixe distinct des classes du contenu pour ne jamais contraindre la largeur du body.
+	$classes   = array_diff( $classes, array( 'et_right_sidebar', 'et_left_sidebar', 'et_pb_pagebuilder_layout' ) );
+	$classes[] = 'jcp-ctx-' . $ctx;
+	$classes[] = 'et_full_width_page';
+	$classes[] = 'et_no_sidebar';
+	$classes[] = 'jcp-nosidebar';
+	return array_values( array_unique( $classes ) );
 }, 99 );
+
+/** Pas d'extrait automatique (sinon les légendes Bas, Droite... apparaissent dans les widgets). */
+add_filter( 'get_the_excerpt', function ( $excerpt, $post = null ) {
+	$post = get_post( $post );
+	if ( $post && '' === trim( (string) $post->post_excerpt ) && get_post_meta( $post->ID, '_jcp_images', true ) ) {
+		return '';
+	}
+	return $excerpt;
+}, 20, 2 );
 
 /** Divi affiche parfois l'image mise en avant en double : on la masque dans nos gabarits. */
 add_filter( 'post_thumbnail_html', function ( $html, $post_id ) {
@@ -859,7 +859,7 @@ function jcp_build_content( $imgs ) {
 			$id,
 			esc_url( $src ),
 			esc_attr( $label ),
-			in_array( $k, jcp_direction_keys(), true ) ? '<figcaption>' . esc_html( $label ) . '</figcaption>' : ''
+			''
 		);
 	}
 	return $html;
