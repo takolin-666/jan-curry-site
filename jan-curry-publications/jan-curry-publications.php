@@ -3,7 +3,7 @@
  * Plugin Name:       Jan Curry Publications
  * Plugin URI:        https://jan-curry.ch/
  * Description:       Gestion des publications photo de jan-curry.ch : liste avec miniatures, mise en page fixe des articles (image principale, quatre directions, photo originale), navigation entre articles et éditeur simplifié pour les personnes connectées.
- * Version:           1.4.1
+ * Version:           1.5.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            David Jan
@@ -22,13 +22,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'JCP_VERSION', '1.4.1' );
+define( 'JCP_VERSION', '1.5.0' );
 define( 'JCP_FILE', __FILE__ );
 define( 'JCP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'JCP_URL', plugin_dir_url( __FILE__ ) );
 
 require_once JCP_DIR . 'includes/class-jcp-updater.php';
 require_once JCP_DIR . 'includes/admin.php';
+require_once JCP_DIR . 'includes/deploy.php';
 
 /* -------------------------------------------------------------------------
  * Réglages

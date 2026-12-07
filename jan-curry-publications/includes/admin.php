@@ -243,12 +243,34 @@ function jcp_admin_updates() {
 			<br><span class="description">Dernière vérification : <?php echo esc_html( wp_date( 'd.m.Y H:i', (int) $r['checked'] ) ); ?></span>
 		</td></tr>
 		<tr><th>Mises à jour automatiques</th><td><?php echo jcp_opt( 'auto_update' ) ? 'Activées' : 'Désactivées'; ?></td></tr>
+		<tr><th>Clé de déploiement immédiat</th><td>
+			<input type="text" readonly value="<?php echo esc_attr( jcp_deploy_key() ); ?>" class="regular-text code" onclick="this.select()" style="width:100%;max-width:520px">
+			<p class="description">Permet d’installer une nouvelle version dès sa publication, sans attendre. À transmettre une seule fois dans le formulaire sécurisé de Claude (hôte jan-curry.ch, en-tête X-JCP-Key). Ne la publiez nulle part ailleurs.</p>
+			<?php if ( isset( $_GET['newkey'] ) ) : // phpcs:ignore ?>
+				<p style="color:#2a7a2a">Nouvelle clé créée. L’ancienne ne fonctionne plus.</p>
+			<?php endif; ?>
+		</td></tr>
+		<tr><th>Dernier déploiement immédiat</th><td>
+			<?php
+			$last = get_option( 'jcp_last_deploy' );
+			if ( is_array( $last ) ) {
+				echo esc_html( wp_date( 'd.m.Y H:i', (int) $last['time'] ) . ' | ' . $last['from'] . ' vers ' . $last['to'] . ' | ' . $last['msg'] );
+			} else {
+				echo 'Aucun pour le moment.';
+			}
+			?>
+		</td></tr>
 	</table>
 	<p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline">
 			<input type="hidden" name="action" value="jcp_check_updates">
 			<?php wp_nonce_field( 'jcp_check_updates' ); ?>
 			<button class="button">Vérifier maintenant</button>
+		</form>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline" onsubmit="return confirm('Créer une nouvelle clé ? L’ancienne cessera de fonctionner.');">
+			<input type="hidden" name="action" value="jcp_new_key">
+			<?php wp_nonce_field( 'jcp_new_key' ); ?>
+			<button class="button">Nouvelle clé</button>
 		</form>
 		<?php if ( $newer && current_user_can( 'update_plugins' ) ) : ?>
 			<a class="button button-primary" href="<?php echo esc_url( wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' . rawurlencode( $base ) ), 'upgrade-plugin_' . $base ) ); ?>">Installer la version <?php echo esc_html( $r['version'] ); ?></a>
