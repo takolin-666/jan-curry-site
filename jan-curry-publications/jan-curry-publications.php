@@ -3,7 +3,7 @@
  * Plugin Name:       Jan Curry Publications
  * Plugin URI:        https://jan-curry.ch/
  * Description:       Gestion des publications photo de jan-curry.ch : liste avec miniatures, mise en page fixe des articles (image principale, quatre directions, photo originale), navigation entre articles et éditeur simplifié pour les personnes connectées.
- * Version:           1.3.1
+ * Version:           1.4.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            David Jan
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'JCP_VERSION', '1.3.1' );
+define( 'JCP_VERSION', '1.4.1' );
 define( 'JCP_FILE', __FILE__ );
 define( 'JCP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'JCP_URL', plugin_dir_url( __FILE__ ) );
@@ -584,6 +584,7 @@ add_filter( 'post_thumbnail_html', function ( $html, $post_id ) {
 add_action( 'wp_enqueue_scripts', function () {
 	wp_register_style( 'jcp-front', JCP_URL . 'assets/front.css', array(), JCP_VERSION );
 	wp_register_script( 'jcp-front', JCP_URL . 'assets/front.js', array(), JCP_VERSION, true );
+	wp_register_script( 'jcp-infinite', JCP_URL . 'assets/infinite.js', array(), JCP_VERSION, true );
 	wp_register_script( 'jcp-editor', JCP_URL . 'assets/editor.js', array(), JCP_VERSION, true );
 
 	$ctx = $GLOBALS['jcp_context'];
@@ -593,6 +594,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	if ( 'single' === $ctx ) {
 		wp_enqueue_script( 'jcp-front' );
+	}
+	if ( 'archive' === $ctx ) {
+		wp_enqueue_script( 'jcp-infinite' );
 	}
 	if ( 'editor' === $ctx ) {
 		wp_enqueue_script( 'jcp-editor' );
