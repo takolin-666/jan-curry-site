@@ -35,6 +35,7 @@ function jcp_sanitize_settings( $in ) {
 	$out['max_size'] = max( 800, min( 8000, absint( $in['max_size'] ?? $d['max_size'] ) ) );
 	$out['quality']  = max( 50, min( 100, absint( $in['quality'] ?? $d['quality'] ) ) );
 	$out['thumb_px'] = max( 48, min( 400, absint( $in['thumb_px'] ?? $d['thumb_px'] ) ) );
+	$out['layout'] = ( isset( $in['layout'] ) && 'galerie' === $in['layout'] ) ? 'galerie' : 'liste';
 	foreach ( array( 'show_dates', 'auto_update' ) as $k ) {
 		$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 	}
@@ -134,6 +135,13 @@ function jcp_admin_settings() {
 				<td><input id="jcp-max" type="number" min="800" max="8000" name="jcp_settings[max_size]" value="<?php echo esc_attr( $o['max_size'] ); ?>" style="width:100px"> px
 					<span style="margin-left:16px">Qualité JPEG</span> <input type="number" min="50" max="100" name="jcp_settings[quality]" value="<?php echo esc_attr( $o['quality'] ); ?>" style="width:70px">
 					<p class="description">Les images ajoutées avec l’éditeur sont rééchantillonnées pour ne pas dépasser cette taille (largeur et hauteur).</p></td>
+			</tr>
+			<tr>
+				<th scope="row">Mise en page</th>
+				<td>
+					<label><input type="radio" name="jcp_settings[layout]" value="liste" <?php checked( $o['layout'], 'liste' ); ?>> Liste : miniature à gauche du titre</label><br>
+					<label><input type="radio" name="jcp_settings[layout]" value="galerie" <?php checked( $o['layout'], 'galerie' ); ?>> Galerie : grille de grandes vignettes, article centré avec planche des quatre directions</label>
+				</td>
 			</tr>
 			<tr>
 				<th scope="row"><label for="jcp-thumb">Miniatures de la liste</label></th>

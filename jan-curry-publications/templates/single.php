@@ -21,7 +21,10 @@ get_header();
 					?>
 					<article id="post-<?php echo (int) $jcp_id; ?>" <?php post_class( 'jcp jcp-single' ); ?>>
 						<header class="jcp-single-head">
-							<h1 class="jcp-single-title entry-title"><?php echo esc_html( $jcp_title ); ?></h1>
+							<div class="jcp-single-titles">
+								<h1 class="jcp-single-title entry-title"><?php echo esc_html( $jcp_title ); ?></h1>
+								<time class="jcp-single-date" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time>
+							</div>
 							<?php if ( jcp_user_can_edit( $jcp_id ) ) : ?>
 								<a class="jcp-edit" href="<?php echo esc_url( jcp_editor_url( $jcp_id ) ); ?>" title="Modifier cet article" aria-label="Modifier cet article"><?php echo jcp_pencil_svg(); // phpcs:ignore ?></a>
 							<?php endif; ?>
@@ -49,6 +52,7 @@ get_header();
 						</div>
 
 						<?php if ( $jcp_imgs['original']['id'] || $jcp_imgs['original']['url'] ) : ?>
+							<p class="jcp-original-label">Photo d’origine</p>
 							<figure class="jcp-original">
 								<a href="<?php echo esc_url( jcp_full_url( $jcp_imgs['original'] ) ); ?>" data-jcp-lb data-caption="<?php echo esc_attr( $jcp_title . ' | photo originale' ); ?>">
 									<?php echo jcp_img( $jcp_imgs['original'], 'large', array( 'alt' => $jcp_title . ' | photo originale', 'sizes' => '(max-width: 980px) 100vw, 1080px' ) ); // phpcs:ignore ?>

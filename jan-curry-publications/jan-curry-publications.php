@@ -3,7 +3,7 @@
  * Plugin Name:       Jan Curry Publications
  * Plugin URI:        https://jan-curry.ch/
  * Description:       Gestion des publications photo de jan-curry.ch : liste avec miniatures, mise en page fixe des articles (image principale, quatre directions, photo originale), navigation entre articles et éditeur simplifié pour les personnes connectées.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            David Jan
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'JCP_VERSION', '1.1.0' );
+define( 'JCP_VERSION', '1.2.0' );
 define( 'JCP_FILE', __FILE__ );
 define( 'JCP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'JCP_URL', plugin_dir_url( __FILE__ ) );
@@ -45,6 +45,7 @@ function jcp_defaults() {
 		'quality'         => 90,
 		'thumb_px'        => 120,
 		'show_dates'      => 1,
+		'layout'          => 'liste',
 		'gh_token'        => '',
 		'gh_branch'       => 'main',
 		'auto_update'     => 1,
@@ -403,7 +404,7 @@ function jcp_render_item( $post ) {
 	?>
 	<article id="post-<?php echo (int) $post->ID; ?>" class="jcp-item">
 		<a class="jcp-thumb" href="<?php echo esc_url( $link ); ?>" tabindex="-1" aria-hidden="true">
-			<?php echo jcp_thumb_html( $post->ID, 'medium', (int) jcp_opt( 'thumb_px' ) . 'px' ); // phpcs:ignore ?>
+			<?php echo 'galerie' === jcp_opt( 'layout' ) ? jcp_thumb_html( $post->ID, 'medium_large', '(max-width: 600px) 50vw, 360px' ) : jcp_thumb_html( $post->ID, 'medium', (int) jcp_opt( 'thumb_px' ) . 'px' ); // phpcs:ignore ?>
 		</a>
 		<div class="jcp-item-body">
 			<h2 class="jcp-item-title"><a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( get_the_title( $post ) ); ?></a></h2>
@@ -540,6 +541,7 @@ add_filter( 'body_class', function ( $classes ) {
 	$classes[] = 'et_full_width_page';
 	$classes[] = 'et_no_sidebar';
 	$classes[] = 'jcp-nosidebar';
+	$classes[] = 'jcp-layout-' . ( 'galerie' === jcp_opt( 'layout' ) ? 'galerie' : 'liste' );
 	return array_values( array_unique( $classes ) );
 }, 99 );
 
